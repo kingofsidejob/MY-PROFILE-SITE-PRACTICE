@@ -1,0 +1,32 @@
+# OS 생성 파일
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 에디터/IDE 설정
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 로그 파일
+*.log
+npm-debug.log*
+
+# 의존성 디렉토리 (향후 사용 시)
+node_modules/
+
+# 빌드 출력 (향후 사용 시)
+dist/
+build/
+.cache/
+
+# 환경 변수 파일
+.env
+.env.local
+.env.*.local

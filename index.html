@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Woody | Project Manager</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#FF6B35',
+                        'secondary': '#9B5DE5',
+                        'accent': '#F15BB5',
+                        'light-orange': '#FFE8D6',
+                        'light-purple': '#E8D5F2',
+                        'dark-gray': '#1A1A2E',
+                    },
+                    fontFamily: {
+                        'sans': ['Noto Sans KR', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .project-card:hover {
+            transform: translateY(-8px);
+        }
+        /* 그라데이션 배경 */
+        .gradient-bg {
+            background: linear-gradient(135deg, #FF6B35 0%, #F15BB5 50%, #9B5DE5 100%);
+        }
+        .gradient-bg-soft {
+            background: linear-gradient(135deg, #FFE8D6 0%, #F8E8F8 50%, #E8D5F2 100%);
+        }
+        /* 페이지 인디케이터 */
+        .page-indicator {
+            display: flex;
+            gap: 8px;
+        }
+        .page-dot {
+            width: 24px;
+            height: 4px;
+            border-radius: 2px;
+            background: rgba(255,255,255,0.3);
+            transition: all 0.3s ease;
+        }
+        .page-dot.active {
+            background: white;
+            width: 32px;
+        }
+    </style>
+</head>
+<body class="font-sans text-dark-gray gradient-bg-soft">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 gradient-bg z-50">
+        <div class="max-w-6xl mx-auto px-6 py-4">
+            <!-- 페이지 인디케이터 -->
+            <div class="page-indicator mb-3">
+                <div class="page-dot active" data-section="hero"></div>
+                <div class="page-dot" data-section="about"></div>
+                <div class="page-dot" data-section="projects"></div>
+                <div class="page-dot" data-section="contact"></div>
+            </div>
+            <div class="flex justify-between items-center">
+                <a href="#" class="text-xl font-bold text-white">Woody</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-white/80 hover:text-white transition-colors">About</a>
+                    <a href="#projects" class="text-white/80 hover:text-white transition-colors">Projects</a>
+                    <a href="#contact" class="text-white/80 hover:text-white transition-colors">Contact</a>
+                </div>
+                <button id="mobile-menu-btn" class="md:hidden text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4 space-y-4">
+                <a href="#about" class="block text-white/80 hover:text-white transition-colors">About</a>
+                <a href="#projects" class="block text-white/80 hover:text-white transition-colors">Projects</a>
+                <a href="#contact" class="block text-white/80 hover:text-white transition-colors">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="min-h-screen flex items-center justify-center pt-24 gradient-bg-soft">
+        <div class="text-center px-6 fade-in">
+            <div class="w-40 h-40 mx-auto mb-8 rounded-full overflow-hidden shadow-lg ring-4 ring-primary/30">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face"
+                     alt="Woody Profile"
+                     class="w-full h-full object-cover">
+            </div>
+            <h1 class="text-5xl md:text-6xl font-bold text-dark-gray mb-4">Woody</h1>
+            <p class="text-xl md:text-2xl text-primary font-medium mb-6">Project Manager</p>
+            <p class="text-lg text-gray-600 max-w-md mx-auto mb-8">Beauty Brand Project Manager</p>
+            <a href="#about" class="inline-block gradient-bg text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition-all shadow-md hover:shadow-lg">
+                Learn More
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark-gray">About Me</h2>
+                <div class="bg-light-orange rounded-2xl p-8 md:p-12">
+                    <p class="text-lg text-gray-700 leading-relaxed mb-8">
+                        Beauty Brand Project Manager.
+                    </p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-white rounded-xl p-4 text-center shadow-sm">
+                            <p class="text-primary font-semibold">Brand Strategy</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 text-center shadow-sm">
+                            <p class="text-accent font-semibold">Product Launch</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 text-center shadow-sm">
+                            <p class="text-secondary font-semibold">Marketing</p>
+                        </div>
+                        <div class="bg-white rounded-xl p-4 text-center shadow-sm">
+                            <p class="text-primary font-semibold">Team Leadership</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 bg-light-purple">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-dark-gray fade-in">Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project 1 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 fade-in">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=600&h=400&fit=crop"
+                             alt="Luxury Skincare"
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark-gray mb-2">Luxury Skincare Brand Launch</h3>
+                        <p class="text-gray-600 mb-4">Premium skincare brand launch project targeting the luxury cosmetics market. Led product development and go-to-market strategy from concept to launch.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-light-orange text-primary text-sm rounded-full">Brand Launch</span>
+                            <span class="px-3 py-1 bg-light-purple text-secondary text-sm rounded-full">Skincare</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 fade-in">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600&h=400&fit=crop"
+                             alt="Cosmetic Rebranding"
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark-gray mb-2">Cosmetic Rebranding Project</h3>
+                        <p class="text-gray-600 mb-4">Complete brand identity refresh for an established cosmetics company. Redesigned visual identity, packaging, and brand story to appeal to younger demographics.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-light-orange text-primary text-sm rounded-full">Rebranding</span>
+                            <span class="px-3 py-1 bg-light-purple text-secondary text-sm rounded-full">Cosmetics</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 fade-in">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&h=400&fit=crop"
+                             alt="K-Beauty Marketing"
+                             class="w-full h-full object-cover hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark-gray mb-2">K-Beauty Global Marketing Campaign</h3>
+                        <p class="text-gray-600 mb-4">International marketing campaign to expand K-Beauty brand presence in North American and European markets. Managed multi-channel digital strategy and influencer partnerships.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 bg-light-orange text-primary text-sm rounded-full">Global Marketing</span>
+                            <span class="px-3 py-1 bg-light-purple text-secondary text-sm rounded-full">K-Beauty</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <div class="fade-in">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6 text-dark-gray">Get In Touch</h2>
+                <p class="text-lg text-gray-600 mb-8">I'd love to hear from you. Let's create something beautiful together.</p>
+                <div class="bg-light-orange rounded-2xl p-8 md:p-12">
+                    <div class="flex flex-col items-center space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 gradient-bg rounded-full flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                </svg>
+                            </div>
+                            <a href="mailto:Woody@naver.com" class="text-lg text-dark-gray hover:text-primary transition-colors">
+                                Woody@naver.com
+                            </a>
+                        </div>
+                        <a href="mailto:Woody@naver.com" class="inline-block gradient-bg text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition-all shadow-md hover:shadow-lg">
+                            Send Email
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-8">
+        <div class="max-w-6xl mx-auto px-6 text-center">
+            <p class="text-white/70">&copy; 2026 Woody. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 모바일 메뉴 토글
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 링크 클릭 시 모바일 메뉴 닫기
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 스크롤 시 페이드인 애니메이션
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        fadeElements.forEach(element => {
+            observer.observe(element);
+        });
+
+        // 초기 화면에 보이는 요소 체크
+        setTimeout(() => {
+            fadeElements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                if (rect.top < window.innerHeight) {
+                    element.classList.add('visible');
+                }
+            });
+        }, 100);
+
+        // 페이지 인디케이터 업데이트
+        const sections = ['hero', 'about', 'projects', 'contact'];
+        const pageDots = document.querySelectorAll('.page-dot');
+
+        function updatePageIndicator() {
+            const scrollPosition = window.scrollY + window.innerHeight / 3;
+
+            let activeSection = 'hero';
+            sections.forEach(sectionId => {
+                const section = document.getElementById(sectionId);
+                if (section && section.offsetTop <= scrollPosition) {
+                    activeSection = sectionId;
+                }
+            });
+
+            pageDots.forEach(dot => {
+                if (dot.dataset.section === activeSection) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updatePageIndicator);
+        updatePageIndicator();
+    </script>
+</body>
+</html>
